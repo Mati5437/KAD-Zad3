@@ -25,7 +25,7 @@ def normalize_minmax(X_train, X_test):
 #klasyfikaca jednego przypadku
 def knn_predict_one(X_train, y_train, x_test, k):
     distances = np.sqrt(np.sum((X_train - x_test) ** 2, axis=1)) #odleglosc euklidesowa od kazdego kwiatka
-    sorted_indices = np.argsort(distances) #sortowanie
+    sorted_indices = np.argsort(distances, stable=True) #sortowanie
     current_k = k
     while current_k >= 1: #rozwiazywanie remisów
         k_labels = y_train[sorted_indices[:current_k]] #k pierwszych sąsiadów
