@@ -1,12 +1,15 @@
-import numpy as np
-import matplotlib.pyplot as plt
-from itertools import combinations
-from collections import Counter
+import numpy as np #operacje na maccierzach
+import matplotlib.pyplot as plt #rysowanie wykresów
+from itertools import combinations #łatwiejsze iterowanie
+from collections import Counter #zliczanie etykiet
 
-train_data = np.loadtxt('data3_train.csv', delimiter=',')
+train_data = np.loadtxt('data3_train.csv', delimiter=',') #105 wierszy
 test_data = np.loadtxt('data3_test.csv', delimiter=',')
 X_train_full, y_train = train_data[:, :-1], train_data[:, -1].astype(int)
+#X train full: tablica 4 cech dla danych treningowych
+# y train etykiety
 X_test_full, y_test = test_data[:, :-1], test_data[:, -1].astype(int)
+#to samo dla danych testowych
 feature_names = ['sepal length', 'sepal width', 'petal length', 'petal width']
 class_names = ['setosa', 'versicolor', 'virginica']
 
@@ -14,36 +17,37 @@ class_names = ['setosa', 'versicolor', 'virginica']
 def normalize_minmax(X_train, X_test):
     min_vals = X_train.min(axis=0)
     max_vals = X_train.max(axis=0)
-    denom = np.where(max_vals - min_vals == 0, 1, max_vals - min_vals)
+    denom = np.where(max_vals - min_vals == 0, 1, max_vals - min_vals) #zapobieganie dzielenia przez 0
     X_train_norm = (X_train - min_vals) / denom
-    X_test_norm = (X_test - min_vals) / denom
+    X_test_norm = (X_test - min_vals) / denom #normalizacja wwzględem min/max z zbioru treningowego - zapobieganie wyciekowi danych
     return X_train_norm, X_test_norm
 
+#klasyfikaca jednego przypadku
 def knn_predict_one(X_train, y_train, x_test, k):
-    distances = np.sqrt(np.sum((X_train - x_test) ** 2, axis=1))
-    sorted_indices = np.argsort(distances)
+    distances = np.sqrt(np.sum((X_train - x_test) ** 2, axis=1)) #odleglosc euklidesowa od kazdego kwiatka
+    sorted_indices = np.argsort(distances) #sortowanie
     current_k = k
-    while current_k >= 1:
-        k_labels = y_train[sorted_indices[:current_k]]
-        counts = Counter(k_labels).most_common()
-        if len(counts) == 1 or counts[0][1] > counts[1][1]:
-            return counts[0][0]
-        current_k -= 1
+    while current_k >= 1: #rozwiazywanie remisów
+        k_labels = y_train[sorted_indices[:current_k]] #k pierwszych sąsiadów
+        counts = Counter(k_labels).most_common() #zliczanie ile razy wystapił kazdy gatunek
+        if len(counts) == 1 or counts[0][1] > counts[1][1]: #sprawdzanie zwycięzcy
+            return counts[0][0] #zrwacanie zwyciezcy
+        current_k -= 1 #remis, to zmniejszamy k o 1
 
     return y_train[sorted_indices[0]]
 
 
 def knn_predict(X_train, y_train, X_test, k):
-    return np.array([knn_predict_one(X_train, y_train, x, k) for x in X_test])
+    return np.array([knn_predict_one(X_train, y_train, x, k) for x in X_test]) #klasyfikacja całego zbioru na raz
 
-
+#budowanie macierzy pomyłek
 def confusion_matrix_custom(y_true, y_pred, num_classes=3):
-    cm = np.zeros((num_classes, num_classes), dtype=int)
-    for true_label, pred_label in zip(y_true, y_pred):
+    cm = np.zeros((num_classes, num_classes), dtype=int) #wypełnienie zerami
+    for true_label, pred_label in zip(y_true, y_pred):#doliczaa do kazdej współrzednej macierzy 1
         cm[true_label, pred_label] += 1
-    return cm
+    return cm #zwraca macierz wypelniona
 
-
+#kompletne zadanie
 def run_experiment(feature_indices, title):
     X_tr = X_train_full[:, feature_indices]
     X_te = X_test_full[:, feature_indices]
