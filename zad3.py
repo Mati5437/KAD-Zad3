@@ -90,7 +90,11 @@ def run_experiment(feature_indices, title):
             axes[1].text(j, i, str(cm[i, j]), ha='center', va='center', color=color, fontsize=12)
 
     plt.tight_layout()
+    safe_title = title.replace(" ", "_").replace("+", "i")
+    filename = f"wykres_{safe_title}.png"
+    plt.savefig(filename, dpi=300, bbox_inches='tight')
     plt.show()
+    plt.close(fig)
 
 
 
