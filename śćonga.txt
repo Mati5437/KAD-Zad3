@@ -1,0 +1,8 @@
+import numpy to szybkie operacje na macierzach
+w colections jest klasa counter która zlicza ile razy element pojawił się na liście
+X_train_full, y_train = train_data[:, :-1], train_data[:, -1].astype(int) dzieli dane na cechy i etykiety i niżej są tabele z nazwami cech i gatunków do wykresów
+funkcja noormalize minmax służy do normalizacji znajduje najmniejszą i największą wartość w kolumnie i oblicza z wzoru z pominięciem dzielenia przez 0 no i skaluje wynik od 0 do 1
+niżej jest własna implementacja algorytmu knn czyli oblicza odległość euklidesową między punktem x a każdym punktem ze zbioru odejmując współrzędne i niżej zwraca posortowane punkty od najbliższego do najdalszego po czym zapisuje wartość K którą będziemy potrzebować w razie remisu więc nie może on wystąpić ważne niżej pobierane są etykiety i sortowane malejąco a linijka niżej czyli if len(counts) == 1 or counts[0][1] > counts[1][1]: to ta sprawdzająca czy nie ma remisu i nie ma go w momencie kiedy albo wszyscy sądziedzi z jednej klasy albo najliczniejsza klasa ma więcej głosów niż druga w kolejności i jak go nie ma zwraca numer klasy a jak jest obniża k o 1 odrzuca sąsiada najdalej i powtarza pętle
+funkcja knn_predict wywołuje kn predict one dla każdego obiektu ze zbioru i pakuje w tablice z numPy
+cofusionMatrix to macierz pomyłek czyli macierz stworzona żeby wiedzieć jakie dane ze zbioru są mylone np. gatunki i służy do tego żeby w razie kiedy mamy 85% dokładności wiedzieć gdzie są błędy i wychwytywać to
+no i niżej masz rysowanie wykresów i uruchomienie programu i tyle chyba
